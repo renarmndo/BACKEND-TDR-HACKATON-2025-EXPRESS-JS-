@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Register Form</title>
+  </head>
+  <body>
+    <h2>Register</h2>
+    <form id="registerForm">
+      <input
+        type="text"
+        id="namaLengkap"
+        placeholder="Nama Lengkap"
+        required
+      /><br />
+      <input type="email" id="email" placeholder="Email" required /><br />
+      <input
+        type="password"
+        id="password"
+        placeholder="Password"
+        required
+      /><br />
+      <input type="text" id="username" placeholder="Username" required /><br />
+      <input
+        type="text"
+        id="noTelepon"
+        placeholder="No Telepon"
+        required
+      /><br />
+      <input type="date" id="tanggalLahir" required /><br />
+      <input type="text" id="kota" placeholder="Kota" required /><br />
+      <input
+        type="text"
+        id="alasanBergabung"
+        placeholder="Alasan Bergabung"
+        required
+      /><br />
+      <input type="text" id="mediaSosial" placeholder="Media Sosial" /><br />
+      <button type="submit">Daftar</button>
+    </form>
+
+    <div id="response"></div>
+
+    <script>
+      document
+        .getElementById("registerForm")
+        .addEventListener("submit", async (e) => {
+          e.preventDefault();
+
+          const data = {
+            namaLengkap: document.getElementById("namaLengkap").value,
+            email: document.getElementById("email").value,
+            password: document.getElementById("password").value,
+            username: document.getElementById("username").value,
+            noTelepon: document.getElementById("noTelepon").value,
+            tanggalLahir: document.getElementById("tanggalLahir").value,
+            kota: document.getElementById("kota").value,
+            alasanBergabung: document.getElementById("alasanBergabung").value,
+            mediaSosial: document.getElementById("mediaSosial").value,
+          };
+
+          try {
+            const res = await fetch(
+              "https://bethann-fractious-flavourfully.ngrok-free.app/api/register",
+              {
+                method: "POST",
+                headers: {
+                  "Content-Type": "application/json",
+                },
+                body: JSON.stringify(data),
+              }
+            );
+
+            const result = await res.json();
+            console.log("Response dari API:", result);
+
+            if (res.ok) {
+              // status HTTP 200-299
+              document.getElementById("response").innerText =
+                "✅ Registrasi berhasil!\n" + JSON.stringify(result, null, 2);
+            } else {
+              document.getElementById("response").innerText =
+                "❌ Gagal registrasi: " + (result.message || "Terjadi error.");
+            }
+          } catch (error) {
+            console.error("Error fetch:", error);
+            document.getElementById("response").innerText =
+              "⚠️ Error: " + error.message;
+          }
+        });
+    </script>
+  </body>
+</html>
